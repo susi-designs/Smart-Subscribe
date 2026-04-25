@@ -8,14 +8,23 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State private var store = SubscriptionStore()
+    @State private var selectedTab = 0
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $selectedTab) {
+            Tab("Dashboard", systemImage: "house.fill", value: 0) {
+                DashboardView(store: store)
+            }
+
+            Tab("Edit", systemImage: "square.and.pencil", value: 1) {
+                SetMonthView(store: store)
+            }
+
+            Tab("History", systemImage: "clock.arrow.circlepath", value: 2) {
+                HistoryView(store: store)
+            }
         }
-        .padding()
     }
 }
 
